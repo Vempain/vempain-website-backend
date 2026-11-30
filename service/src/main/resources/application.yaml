@@ -1,7 +1,10 @@
 server:
   port: 8000
   # none|native|framework: use framework behind a reverse proxy so that the scheme and host of generated URLs follow the X-Forwarded-* headers
-  forward-headers-strategy: ${VEMPAIN_SITE_FORWARD_HEADERS_STRATEGY:none}
+  request:
+    header:
+      forwarded:
+        strategy: ${VEMPAIN_SITE_FORWARD_HEADERS_STRATEGY:none}
   # The frontend links to files whose names may contain characters that Tomcat rejects by
   # default; the PHP built-in server accepted them, so keep the behaviour.
   tomcat:
